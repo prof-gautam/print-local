@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LocalPrint</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" data-route>LocalPrint</a>
+      <nav aria-label="Primary navigation">
+        <a href="/" data-route>Home</a>
+        <a href="/print" data-route>Print</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="homePage" class="page home-page">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Network printer web app</p>
+            <h1>Print PDFs and images from any device on your local network.</h1>
+            <p class="lede">
+              A lightweight app that finds printers on your LAN, accepts a PDF or image, and sends it to the selected printer without a database or permanent file storage.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-link" href="/print" data-route>Start printing</a>
+              <a class="secondary-link" href="#how-it-works">How it works</a>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="printer-illustration">
+              <div class="paper paper-one"></div>
+              <div class="paper paper-two"></div>
+              <div class="printer-top"></div>
+              <div class="printer-body">
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section id="how-it-works" class="content-section">
+          <div>
+            <p class="eyebrow">Simple flow</p>
+            <h2>No database. No accounts. Just local printing.</h2>
+          </div>
+          <div class="feature-grid">
+            <article>
+              <strong>1. Find printers</strong>
+              <p>The app scans installed CUPS printers and discoverable IPP printers on the local network.</p>
+            </article>
+            <article>
+              <strong>2. Upload a file</strong>
+              <p>The selected PDF or image is held in memory only for the request.</p>
+            </article>
+            <article>
+              <strong>3. Print immediately</strong>
+              <p>The server pipes the file to the local print command and clears the request state.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-section split-section">
+          <div>
+            <p class="eyebrow">Ready when you are</p>
+            <h2>Find a printer on your network.</h2>
+            <p>
+              Start the print flow to scan your LAN, choose a printer, upload a PDF or image, and submit the job.
+            </p>
+          </div>
+          <a class="primary-link" href="/print" data-route>Find printer</a>
+        </section>
+      </section>
+
+      <section id="printPage" class="page print-page" hidden>
+        <section class="wizard" aria-labelledby="printTitle">
+          <a class="back-link" href="/" data-route>Back home</a>
+          <p class="eyebrow">Print workflow</p>
+          <h1 id="printTitle">Print in four steps.</h1>
+
+          <div class="wizard-progress" aria-label="Print progress">
+            <div class="wizard-step is-active" data-step-indicator="scan">
+              <span>1</span>
+              <strong>Scan</strong>
+            </div>
+            <div class="wizard-step" data-step-indicator="select">
+              <span>2</span>
+              <strong>Select</strong>
+            </div>
+            <div class="wizard-step" data-step-indicator="upload">
+              <span>3</span>
+              <strong>Upload</strong>
+            </div>
+            <div class="wizard-step" data-step-indicator="print">
+              <span>4</span>
+              <strong>Print</strong>
+            </div>
+          </div>
+
+          <div id="status" class="status" role="status" aria-live="polite"></div>
+
+          <form id="printForm" class="print-form">
+            <input id="printerSelect" name="printerId" type="hidden" required />
+
+            <section class="wizard-panel" data-step-panel="scan">
+              <div>
+                <p class="eyebrow">Step 1</p>
+                <h2>Find printers on your network.</h2>
+                <p class="step-copy">Start a scan to look for printers available from this computer.</p>
+              </div>
+
+              <div id="scanner" class="scanner" aria-hidden="true">
+                <div class="scanner-orbit"></div>
+                <div class="scanner-core"></div>
+                <div class="scanner-dot dot-one"></div>
+                <div class="scanner-dot dot-two"></div>
+                <div class="scanner-dot dot-three"></div>
+              </div>
+
+              <button id="refreshPrinters" class="accent-button" type="button">Scan for printers</button>
+            </section>
+
+            <section class="wizard-panel" data-step-panel="select" hidden>
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Step 2</p>
+                  <h2>Select a printer.</h2>
+                </div>
+                <span id="dockState">Idle</span>
+              </div>
+              <div id="printerCards" class="cards"></div>
+              <div class="button-row">
+                <button id="scanAgainButton" type="button">Scan Again</button>
+                <button id="toUploadButton" class="accent-button" type="button" disabled>Continue</button>
+              </div>
+            </section>
+
+            <section class="wizard-panel" data-step-panel="upload" hidden>
+              <div>
+                <p class="eyebrow">Step 3</p>
+                <h2>Upload a PDF or image.</h2>
+                <p id="selectedPrinterSummary" class="step-copy"></p>
+              </div>
+
+              <label class="file-field" for="pdfFile">
+                <span>
+                  <strong id="fileName">Choose PDF or image</strong>
+                  <small>PDF, JPG, PNG, GIF, WebP, or TIFF. Max 25 MB</small>
+                </span>
+                <input
+                  id="pdfFile"
+                  name="file"
+                  type="file"
+                  accept="application/pdf,image/jpeg,image/png,image/gif,image/webp,image/tiff,.pdf,.jpg,.jpeg,.png,.gif,.webp,.tif,.tiff"
+                  required
+                />
+              </label>
+
+              <div class="button-row">
+                <button id="backToPrintersButton" type="button">Back</button>
+                <button id="toPrintButton" class="accent-button" type="button" disabled>Continue</button>
+              </div>
+            </section>
+
+            <section class="wizard-panel" data-step-panel="print" hidden>
+              <div>
+                <p class="eyebrow">Step 4</p>
+                <h2>Run the print job.</h2>
+                <p id="printSummary" class="step-copy"></p>
+              </div>
+              <div class="button-row">
+                <button id="backToUploadButton" type="button">Back</button>
+                <button id="printButton" class="accent-button" type="submit">Print File</button>
+              </div>
+            </section>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
