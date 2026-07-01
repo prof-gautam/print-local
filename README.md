@@ -17,6 +17,18 @@ npm start
 
 Open `http://localhost:3000`.
 
+To use a different port:
+
+```sh
+PORT=4217 npm start
+```
+
+## Deployment
+
+Do not deploy this MVP to Vercel for real printing. Vercel runs the server in the cloud, outside your local network, so it cannot discover LAN printers, call your machine's `lpstat`, or submit jobs through your local CUPS setup.
+
+Run it on a computer that is on the same network as the printer, then open that computer's local URL from other devices on the LAN.
+
 ## Notes
 
 - `GET /api/printers` returns installed CUPS printers plus IPP printers discovered with Bonjour.
